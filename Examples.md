@@ -18,7 +18,7 @@ Command: echo %R >> $HOME/burp-send-to.stack
 [X] Run in background
 [ ] Run in terminal
 [ ] Output should replace selection
-[X] Show preview
+[ ] Show preview
 ```
 
 ```
