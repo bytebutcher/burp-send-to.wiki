@@ -2,7 +2,7 @@
 
 ```
 Name: Decoder++
-Group
+Group:
 Command: dpp --dialog -f %F
 [ ] Run in background
 [ ] Run in terminal
