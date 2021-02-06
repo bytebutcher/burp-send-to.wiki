@@ -74,3 +74,42 @@ while read header || [ -n "${header}" ]; do
 done< <(tail -n+2 "${headers_file}")
 /path/to/tool -u "${url}" ${header_options}
 ```
+
+Here's another short script to extract header values from a file:
+```
+#!/bin/bash
+# ##################################################
+# NAME:
+#   extract-header-value.sh
+# DESCRIPTION:
+#   extracts a header value by key from a given file
+# ##################################################
+
+function extract_header_value_by_key() {
+        _header_file="${1}"
+        _key="${2}"
+        while read line; do
+                key="$(echo "${line}" | cut -f1 -d':')"
+                value="$(echo "${line}" | cut -f2- -d' ')"
+                if [ "${key}" = "${_key}" ]; then
+                        # Prints value on matching key ...
+                        echo "${value}"
+                        break
+                fi
+        done< "${_header_file}"
+}
+
+function usage() {
+        echo "usage: $(basename $0) <filename> <key>"                           >&2
+        exit 1
+}
+
+if [ $# -ne 2 ] ; then
+        usage
+        exit 1
+fi
+
+header_file="${1}"
+key="${2}"
+extract_header_value_by_key "${header_file}" "${key}"
+```
