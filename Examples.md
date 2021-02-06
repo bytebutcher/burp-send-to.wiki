@@ -41,12 +41,12 @@ Command: meld $(paste -sd' ' $HOME/burp-send-to.stack)
 [ ] Show preview
 ```
 
-# Headers
+# Header Format
 
 Some tools require a specific header format which is not directly supported by the ```Burp Send-To``` extension. However, with a wrapper-script we can work around it:
 
 ```
-Name: headers
+Name: header format
 Group: misc
 Command: header_script.sh %U %E
 [ ] Run in background
@@ -74,17 +74,22 @@ while read header || [ -n "${header}" ]; do
 done< <(tail -n+2 "${headers_file}")
 /path/to/tool -u "${url}" ${header_options}
 ```
+# Header Values
 
-Here's another short script to extract header values from a file:
+Sometimes you might require a specific header value which is not directly supported by the ```Burp Send-To``` extension. However, with a wrapper-script we can work around it:
+
+```
+Name: headers
+Group: misc
+Command: extract-header-value.sh %E "Content-Length"
+[ ] Run in background
+[X] Run in terminal
+[ ] Output should replace selection
+[X] Show preview
+```
+
 ```
 #!/bin/bash
-# ##################################################
-# NAME:
-#   extract-header-value.sh
-# DESCRIPTION:
-#   extracts a header value by key from a given file
-# ##################################################
-
 function extract_header_value_by_key() {
         _header_file="${1}"
         _key="${2}"
@@ -98,17 +103,6 @@ function extract_header_value_by_key() {
                 fi
         done< "${_header_file}"
 }
-
-function usage() {
-        echo "usage: $(basename $0) <filename> <key>"                           >&2
-        exit 1
-}
-
-if [ $# -ne 2 ] ; then
-        usage
-        exit 1
-fi
-
 header_file="${1}"
 key="${2}"
 extract_header_value_by_key "${header_file}" "${key}"
