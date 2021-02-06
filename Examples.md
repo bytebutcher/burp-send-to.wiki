@@ -11,6 +11,13 @@ Command: dpp --dialog -f %F
 ```
 
 # Diff
+The diff tool of Burp is quite nice. However, if you prefer an external tool e.g. meld you might find this setup quite interesting.
+
+We define three send-to context menu entries. 
+* One for writing the path of the file containing the selected request into burp-send-to.stack 
+* One for starting meld to compare the files stored in burp-send-to.stack 
+* One for clearing burp-send-to.stack
+
 ```
 Name: add Request/Response
 Group: stack
