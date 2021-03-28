@@ -114,3 +114,35 @@ header_file="${1}"
 key="${2}"
 extract_header_value_by_key "${header_file}" "${key}"
 ```
+
+# WSL
+
+If you are on Windows and you want to make use of the Linux Subsystem you may run into problems when you want to pass filenames (e.g. the %R placeholder).
+
+To solve this issue you can use a wrapper script as described below:
+
+1. Place a file (e.g. named "ffuf-wrapper") into /home/yourname/work/bin/ with the following content:
+```
+#!/bin/bash
+# 1. Transform windows path to wsl path 
+# >>> wslpath -a 'C:\\aaa\\bbb\\ccc\\foo.zip'
+# /mnt/c/aaa/bbb/ccc/foo.zip
+request_path="$(wsl -a "${1}")"
+# 2. Call ffuf with the correct request path
+/home/yourname/work/bin/ffuf -w "${request_path}" -X POST -d "username=admin\&password=FUZZ" -u https://target/login.php -fc 401
+```
+
+Remember to set the executable-flag for this script:
+```
+chmod +x  /home/yourname/work/bin/ffuf-wrapper
+```
+
+Create a send-to context menu entry with the following parameters:
+
+* name: wsl ffuf
+* command: wsl /home/yourname/work/bin/ffuf-wrapper %R
+* group:
+* [ ] Run in background
+* [X] Run in terminal
+* [ ] Output should replace selection
+* [X] Show preview prior to execution
