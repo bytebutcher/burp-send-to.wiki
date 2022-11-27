@@ -150,6 +150,63 @@ Create a send-to context menu entry with the following parameters:
 
 # URL Extract and Execute
 
+Burp-Send-To does not evaluate the content of selected text or responses/requests. 
+
+The following example shows how to extract URLs from a selected text or response/request and further process it.
+
+
+## Context Menu Entries
+
+Create four send-to context menu entries with the following parameters:
+```
+* name: URL extract and execute (preview)
+* command: python3 /path/to/urlextract-and-execute.py -d -c 'echo {{URL}}' %R
+* group:
+* [ ] Run in background
+* [X] Run in terminal
+* [ ] Output should replace selection
+* [X] Show preview prior to execution
+```
+```
+* name: URL extract and execute
+* command: python3 /path/to/urlextract-and-execute.py -c 'echo {{URL}}' %R
+* group:
+* [ ] Run in background
+* [X] Run in terminal
+* [ ] Output should replace selection
+* [X] Show preview prior to execution
+```
+
+```
+* name: URL extract selected text and execute (preview)
+* command: python3 /path/to/urlextract-and-execute.py -d -c 'echo {{URL}}' %S
+* group:
+* [ ] Run in background
+* [X] Run in terminal
+* [ ] Output should replace selection
+* [X] Show preview prior to execution
+```
+```
+* name: URL extract selected text and execute
+* command: python3 /path/to/urlextract-and-execute.py -c 'echo {{URL}}' %S
+* group:
+* [ ] Run in background
+* [X] Run in terminal
+* [ ] Output should replace selection
+* [X] Show preview prior to execution
+```
+
+## Additional notes
+
+* use the ```-f | --filter``` option to only process urls matching a regex pattern:
+```
+# Define a filter to only process certain types of urls
+python3 urlextract-and-execute.py -f '^http(s)?://.*' -c 'echo {{URL}}' input.txt 
+```
+
+* use the ```-d | --dry-run``` option to print commands instead of executing them.
+
+
 ## Script
 ```
 #!/usr/bin/python3
@@ -197,43 +254,3 @@ with open(input_file) as f:
                     print(line, end='')
 ```
 
-## Examples
-
-***input.txt:***
-```
-urls like http://example.com and http://more.info but also
-things like abc.com and
-other.stuff. 
-```
-***Execute:***
-
-```
-# Process all urls in input.txt and execute 'echo {{URL}}'
-python3 urlextract-and-execute.py -c 'echo {{URL}}' input.txt 
-# Define a filter to only process certain types of urls
-python3 urlextract-and-execute.py -f '^http(s)?://.*' -c 'echo {{URL}}' input.txt 
-```
-
-Note: This script also includes a ```-d | --dry-run``` option which prints commands instead of executing them.
-
-## Context Menu Entries
-
-Create two send-to context menu entries with the following parameters:
-```
-* name: URL extract and execute (preview)
-* command: python3 /path/to/urlextract-and-execute.py -d -c 'echo {{URL}}' %R
-* group:
-* [ ] Run in background
-* [X] Run in terminal
-* [ ] Output should replace selection
-* [X] Show preview prior to execution
-```
-```
-* name: URL extract and execute
-* command: python3 /path/to/urlextract-and-execute.py -c 'echo {{URL}}' %R
-* group:
-* [ ] Run in background
-* [X] Run in terminal
-* [ ] Output should replace selection
-* [X] Show preview prior to execution
-```
