@@ -199,11 +199,11 @@ with open(input_file) as f:
 Example:
 
 ***input.txt:***
-
+```
 urls like http://example.com and http://more.info but also
 things like abc.com and
 other.stuff. 
-
+```
 ***Execute:***
 
 ```
