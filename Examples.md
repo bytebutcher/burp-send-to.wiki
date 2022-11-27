@@ -148,8 +148,9 @@ Create a send-to context menu entry with the following parameters:
 * [X] Show preview prior to execution
 ```
 
-# URL Extract and Execute Script
+# URL Extract and Execute
 
+## Script
 ```
 #!/usr/bin/python3
 import sys
@@ -196,7 +197,7 @@ with open(input_file) as f:
                     print(line, end='')
 ```
 
-Example:
+## Examples
 
 ***input.txt:***
 ```
@@ -214,6 +215,8 @@ python3 urlextract-and-execute.py -f '^http(s)?://.*' -c 'echo {{URL}}' input.tx
 ```
 
 Note: This script also includes a ```-d | --dry-run``` option which prints commands instead of executing them.
+
+## Context Menu Entries
 
 Create two send-to context menu entries with the following parameters:
 ```
